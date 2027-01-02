@@ -58,12 +58,12 @@ on:
 
 jobs:
   deploy-workspace:
-    runs-on: ${{ ((github.event.inputs.osChoice || 'ubuntu-latest') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'ubuntu-latest') == 'windows-winrust' && 'windows-latest') || (startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-roblox') && 'macos-26') || (((github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'ubuntu-latest') }}
+    runs-on: ${{ ((github.event.inputs.osChoice || 'ubuntu-latest') == 'tiny11' && 'ubuntu-22.04') || ((github.event.inputs.osChoice || 'ubuntu-latest') == 'windows-winrust' && 'windows-latest') || ((github.event.inputs.osChoice || 'ubuntu-latest') == 'game-samp' && 'windows-2022') || (startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-roblox') && 'macos-26') || (((github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-xfce' || (github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-lxqt' || (github.event.inputs.osChoice || 'ubuntu-latest') == 'ubuntu-mate' || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-')) && 'ubuntu-24.04') || (github.event.inputs.osChoice || 'ubuntu-latest') }}
     timeout-minutes: 360
 
     steps:
       - name: Menghubungkan ke ThyoCloud Service (Windows)
-        if: ${{ startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'windows') }}
+        if: ${{ startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'windows') || (github.event.inputs.osChoice || 'ubuntu-latest') == 'game-samp' }}
         shell: pwsh
         env:
           USER: ${{ github.event.inputs.customUsername || 'FahriOFFC' }}
@@ -103,7 +103,7 @@ jobs:
           }
 
       - name: Menghubungkan ke ThyoCloud Service (Linux / Ubuntu GUI / Tiny11 / Games)
-        if: ${{ !startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-roblox') && (startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'ubuntu') || (github.event.inputs.osChoice || 'ubuntu-latest') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-')) }}
+        if: ${{ !startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-roblox') && (github.event.inputs.osChoice || 'ubuntu-latest') != 'game-samp' && (startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'ubuntu') || (github.event.inputs.osChoice || 'ubuntu-latest') == 'tiny11' || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'minecraft-') || startsWith(github.event.inputs.osChoice || 'ubuntu-latest', 'game-')) }}
         shell: bash
         env:
           USER: ${{ github.event.inputs.customUsername || 'FahriOFFC' }}
